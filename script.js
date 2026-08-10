@@ -28,10 +28,12 @@ const palettes = {
     monochrome: ['#ffffff', '#cccccc', '#999999', '#666666', '#333333']
 };
 
+let resizeTimeout;
 function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    generateArt();
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(generateArt, 150);
 }
 
 window.addEventListener('resize', resize);
@@ -84,6 +86,11 @@ class Particle {
         
         this.x += (Math.random() - 0.5) * 2;
         this.y += (Math.random() - 0.5) * 2;
+        
+        if (this.x < -width || this.x > width * 2 || this.y < -height || this.y > height * 2) {
+            this.x = width/2;
+            this.y = height/2;
+        }
     }
     
     draw(ctx) {
@@ -127,9 +134,19 @@ function generateArt() {
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, width, height);
     time = 0;
+    frames = 0;
+    lastTime = performance.now();
     
     const algo = algorithmSelect.value;
     const palette = paletteSelect.value;
+    
+    if (algo === 'fractalTree' || algo === 'geometric' || algo === 'wave') {
+        particles = []; // Prevent memory leak by clearing unused particles
+    }
+    
+    if (algo === 'fractalTree' || algo === 'geometric') {
+        fpsCounter.innerText = 'FPS: --';
+    }
     
     if (algo === 'flowField' || algo === 'particleGalaxy') {
         initParticles(palette);
@@ -140,7 +157,6 @@ function generateArt() {
     } else if (algo === 'geometric') {
         drawGeometric(palette);
     } else if (algo === 'wave') {
-        drawWave(palette);
         animateWave();
     }
 }
@@ -233,6 +249,7 @@ btnGenerate.addEventListener('click', () => {
 algorithmSelect.addEventListener('change', generateArt);
 paletteSelect.addEventListener('change', generateArt);
 particleCountInput.addEventListener('change', generateArt);
+speedInput.addEventListener('change', generateArt);
 
 btnDownload.addEventListener('click', () => {
     const link = document.createElement('a');
@@ -252,4 +269,6 @@ btnFullscreen.addEventListener('click', () => {
 });
 
 // Initialize
-resize();
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+generateArt();
