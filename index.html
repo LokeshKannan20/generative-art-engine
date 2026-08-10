@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Art Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="artCanvas"></canvas>
+    <div id="fpsCounter">FPS: 60</div>
+    
+    <div class="controls-panel">
+        <h1>Generative Art</h1>
+        
+        <div class="control-group">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm">
+                <option value="flowField">Flow Fields</option>
+                <option value="fractalTree">Fractal Trees</option>
+                <option value="particleGalaxy">Particle Galaxy</option>
+                <option value="geometric">Geometric Patterns</option>
+                <option value="wave">Wave Interference</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="palette">Color Palette</label>
+            <select id="palette">
+                <option value="sunset">Sunset</option>
+                <option value="ocean">Ocean</option>
+                <option value="neon">Neon</option>
+                <option value="pastel">Pastel</option>
+                <option value="monochrome">Monochrome</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="particleCount">Density / Particles</label>
+            <input type="range" id="particleCount" min="100" max="5000" value="1000">
+        </div>
+
+        <div class="control-group">
+            <label for="speed">Speed</label>
+            <input type="range" id="speed" min="1" max="100" value="50">
+        </div>
+
+        <div class="button-group">
+            <button id="btnGenerate" class="btn primary">Generate New</button>
+            <button id="btnDownload" class="btn">Download PNG</button>
+            <button id="btnFullscreen" class="btn">Fullscreen</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
